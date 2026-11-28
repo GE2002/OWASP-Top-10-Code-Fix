@@ -7,7 +7,7 @@ their own ID. I also return only the username because that's the only field this
 
 ### 2. Broken Access Control ###
 
-The original code usesd the ID from the URL to look up an account and return its information. It didn't check who was signed in or weather the account belongs to them. I added a sign in check and compared the requested ID to the signed in user's ID before looking up the account. I also limited
+The original code used the ID from the URL to look up an account and return its information. It didn't check who was signed in or whether the account belongs to them. I added a sign in check and compared the requested ID to the signed in user's ID before looking up the account. I also limited
 the respond to the account ID so the route doesn't send the whole user record.
 
 ### 3. Cryptographic Failures ###
@@ -38,7 +38,7 @@ The original code lets someone reset account just by knowing its email address. 
 
 ### 8. Software and Data Integrity Failures ###
 
-The original page ran the script from teh CDN without checking wheather it had changed. I used a 
+The original page ran the script from the CDN without checking whether it had changed. I used a 
 specific version and added an integeity hash. if the CDN sends different code, the browser blocks it.
 
 ### 9. Server-Side Request Forgery ###
